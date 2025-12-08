@@ -1,0 +1,16 @@
+{
+  "name": "sharnik8",
+  "version": "1.0.0",
+  "description": "Neo4j фильмы приложение",
+  "main": "SharNik8.js",
+  "scripts": {
+    "start": "node SharNik8.js"
+  },
+  "dependencies": {
+    "neo4j-driver": "^5.15.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

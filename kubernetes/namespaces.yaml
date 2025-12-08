@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: labs
+  labels:
+    name: labs
+    purpose: laboratory-works
+

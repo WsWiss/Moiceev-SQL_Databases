@@ -1,0 +1,26 @@
+version: '3.8'
+
+name: s_kotova
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_lab7
+    ports:
+      - "21016:21017"
+    command: mongod --port 21017
+    environment:
+      MONGO_INITDB_DATABASE: productsDB
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - s_kotova
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+
+networks:
+  s_kotova:
+    name: s_kotova
+

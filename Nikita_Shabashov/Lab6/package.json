@@ -1,0 +1,13 @@
+{
+  "name": "cats-mongodb",
+  "version": "1.0.0",
+  "description": "Cat filter with MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node database.js"
+  },
+  "dependencies": {
+    "mongodb": "^5.8.0"
+  }
+}

@@ -1,0 +1,26 @@
+# Common IDE and build folders (applies to all subdirectories)
+**/.idea/
+**/.vscode/
+**/.mvn/
+**/node_modules/
+**/package-lock.json
+
+# Database files
+**/*.db
+**/*.mv.db
+**/*.trace.db
+shop.db
+
+# Logs
+**/*.log
+**/npm-debug.log*
+
+# OS files
+**/.DS_Store
+**/Thumbs.db
+
+# Editor files
+**/*.swp
+**/*.swo
+**/*~
+

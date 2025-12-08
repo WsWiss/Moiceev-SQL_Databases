@@ -1,0 +1,162 @@
+version: '3.8'
+
+name: all_labs
+
+services:
+  # Lilia_Lagunova - Lab7 (MongoDB)
+  lilia_lagunova_lab7_mongodb:
+    image: mongo:7
+    container_name: lilia-lagunova-lab7-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - lilia_lagunova_lab7_mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - all_labs_network
+
+  # Lilia_Lagunova - Lab8 (Neo4j)
+  lilia_lagunova_lab8_neo4j:
+    image: neo4j:5.20.0
+    container_name: lilia-lagunova-lab8-neo4j
+    ports:
+      - "7686:7687"
+      - "7473:7474"
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - lilia_lagunova_lab8_neo4j_data:/data
+      - lilia_lagunova_lab8_neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password123", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - all_labs_network
+
+  # Nikita_Shabashov - Lab6 (MongoDB)
+  nikita_shabashov_lab6_mongodb:
+    image: mongo:7
+    container_name: nikita-shabashov-lab6-mongodb
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_DATABASE: catsDB
+    volumes:
+      - nikita_shabashov_lab6_mongodb_data:/data/db
+    networks:
+      - all_labs_network
+
+  # Nikita_Sharonov - Lab6 (Cassandra)
+  nikita_sharonov_lab6_cassandra:
+    image: cassandra:4.1
+    container_name: nikita-sharonov-lab6-cassandra
+    environment:
+      - CASSANDRA_CLUSTER_NAME=films-cluster
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_RACK=rack1
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+    ports:
+      - "9042:9042"
+      - "7000:7000"
+    volumes:
+      - nikita_sharonov_lab6_cassandra_data:/var/lib/cassandra
+    networks:
+      - all_labs_network
+
+  # Nikita_Sharonov - Lab8 (Neo4j)
+  nikita_sharonov_lab8_neo4j:
+    image: neo4j:5.15
+    container_name: nikita-sharonov-lab8-neo4j
+    ports:
+      - "7471:7474"
+      - "7684:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_dbms_security_auth__minimum__password__length=4
+      - NEO4J_dbms_security_auth__enabled=true
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - nikita_sharonov_lab8_neo4j_data:/data
+      - nikita_sharonov_lab8_neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - all_labs_network
+
+  # Sofya_Kototova - Lab7 (MongoDB)
+  sofya_kototova_lab7_mongodb:
+    image: mongo:latest
+    container_name: sofya-kototova-lab7-mongodb
+    ports:
+      - "21016:21017"
+    command: mongod --port 21017
+    environment:
+      MONGO_INITDB_DATABASE: productsDB
+    volumes:
+      - sofya_kototova_lab7_mongodb_data:/data/db
+    restart: unless-stopped
+    networks:
+      - all_labs_network
+
+  # Sofya_Kototova - Lab8 (Neo4j)
+  sofya_kototova_lab8_neo4j:
+    image: neo4j:latest
+    container_name: sofya-kototova-lab8-neo4j
+    ports:
+      - "7472:7474"
+      - "7685:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/12345678
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - sofya_kototova_lab8_neo4j_data:/data
+      - sofya_kototova_lab8_neo4j_logs:/logs
+    restart: unless-stopped
+    networks:
+      - all_labs_network
+
+  # SQL-IntelliJ_Lab8 (Neo4j)
+  sql_intellij_lab8_neo4j:
+    image: neo4j:5.15
+    container_name: sql-intellij-lab8-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/admin123
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - sql_intellij_lab8_neo4j_data:/data
+      - sql_intellij_lab8_neo4j_logs:/logs
+    networks:
+      - all_labs_network
+
+volumes:
+  lilia_lagunova_lab7_mongodb_data:
+  lilia_lagunova_lab8_neo4j_data:
+  lilia_lagunova_lab8_neo4j_logs:
+  nikita_shabashov_lab6_mongodb_data:
+  nikita_sharonov_lab6_cassandra_data:
+  nikita_sharonov_lab8_neo4j_data:
+  nikita_sharonov_lab8_neo4j_logs:
+  sofya_kototova_lab7_mongodb_data:
+  sofya_kototova_lab8_neo4j_data:
+  sofya_kototova_lab8_neo4j_logs:
+  sql_intellij_lab8_neo4j_data:
+  sql_intellij_lab8_neo4j_logs:
+
+networks:
+  all_labs_network:
+    name: all_labs_network
+    driver: bridge
+

@@ -1,9 +1,5 @@
 const pool = require('./db');
 
-/**
- * Данные товаров
- * Формат: [id, name, supplier, category, cost, amount]
- */
 const PRODUCTS_DATA = [
   ['1', 'ASUS VivoBook 15', 'ASUS Suppliers', 'Ноутбук', '54999', '24'],
   ['2', 'Apple MacBook Air 13', 'Apple Distributors', 'Ноутбук', '99990', '12'],
@@ -57,10 +53,6 @@ const PRODUCTS_DATA = [
   ['50', 'Kingston A400 480GB', 'Lenovo Providers', 'Накопитель', '3490', '36']
 ];
 
-/**
- * Данные поставщиков
- * Формат: [id, companyName, directorName, directorPhone, directorEmail]
- */
 const SUPPLIERS_DATA = [
   ['1', 'ASUS Suppliers', 'Алексей Иванов', '+7-911-123-4567', 'a.ivanov@asus-suppliers.ru'],
   ['2', 'Apple Distributors', 'Мария Петрова', '+7-911-234-5678', 'm.petrova@apple-dist.ru'],
@@ -84,17 +76,14 @@ const SUPPLIERS_DATA = [
   ['20', 'AOC Displays', 'Роман Захаров', '+7-911-012-3456', 'r.zakharov@aoc-displays.ru']
 ];
 
-/**
- * Вставляет данные в базу данных
- */
+
 async function insertData() {
   const client = await pool.connect();
   
   try {
-    console.log('📥 Начинаем вставку данных...');
+    console.log(' <-Копирование данных ->');
     
-    /* ---- PRODUCTS ---- */
-    console.log('📦 Вставка товаров...');
+    console.log(' Копирование товаров...');
     let productsCount = 0;
     for (const r of PRODUCTS_DATA) {
       await client.query(
@@ -103,10 +92,9 @@ async function insertData() {
       );
       productsCount++;
     }
-    console.log(`✅ Вставлено ${productsCount} товаров`);
+    console.log(` Скопировано ${productsCount} товаров`);
 
-    /* ---- SUPPLIERS ---- */
-    console.log('👥 Вставка поставщиков...');
+    console.log(' Копирование поставщиков в таблицу suppliers...');
     let suppliersCount = 0;
     for (const r of SUPPLIERS_DATA) {
       await client.query(
@@ -115,29 +103,27 @@ async function insertData() {
       );
       suppliersCount++;
     }
-    console.log(`✅ Вставлено ${suppliersCount} поставщиков`);
+    console.log(` Вставлено ${suppliersCount} поставщиков`);
 
-    console.log('✅ Все данные успешно загружены в базу данных');
+    console.log(' Все данные успешно загружены в базу данных');
   } catch (error) {
-    console.error('❌ Ошибка при вставке данных:', error.message);
+    console.error(' Ошибка при вставке данных:', error.message);
     throw error;
   } finally {
     client.release();
-    // Не закрываем pool здесь, так как он может использоваться в init-db.js
   }
 }
 
-// Запуск, если файл вызван напрямую
 if (require.main === module) {
   insertData()
     .then(async () => {
       await pool.end();
-      console.log('✅ Готово!');
+      console.log(' Копирование данных завершено!');
       process.exit(0);
     })
     .catch(async (error) => {
       await pool.end();
-      console.error('❌ Критическая ошибка:', error);
+      console.error(' Критическая ошибка:', error);
       process.exit(1);
     });
 }

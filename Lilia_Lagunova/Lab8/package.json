@@ -1,0 +1,16 @@
+{
+  "name": "neo4j-employees-filter",
+  "version": "1.0.0",
+  "description": "Динамический фильтр таблицы с Neo4j",
+  "main": "server-neo.js",
+  "scripts": {
+    "start": "node server-neo.js",
+    "dev": "nodemon server-neo.js"
+  },
+  "dependencies": {
+    "neo4j-driver": "^5.20.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

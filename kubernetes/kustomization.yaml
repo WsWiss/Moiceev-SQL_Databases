@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: labs
+
+resources:
+  - namespaces.yaml
+  - lilia-lagunova/lab7-mongodb.yaml
+  - lilia-lagunova/lab8-neo4j.yaml
+  - nikita-shabashov/lab6-mongodb.yaml
+  - nikita-sharonov/lab6-cassandra.yaml
+  - nikita-sharonov/lab8-neo4j.yaml
+  - sofya-kototova/lab7-mongodb.yaml
+  - sofya-kototova/lab8-neo4j.yaml
+  - sql-intellij-lab8/neo4j.yaml
+

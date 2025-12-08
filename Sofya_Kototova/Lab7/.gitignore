@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build and IDE folders
+.idea/
+.mvn/
+.vscode/
+
+# Database files
+*.db
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Keep these files:
+# !package.json
+# !docker-compose.yml
+# !*.js
+# !*.html
+# !public/
+

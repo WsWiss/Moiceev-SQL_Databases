@@ -3,11 +3,10 @@ const path = require('path');
 const db   = require('./db');
 
 const app  = express();
-const PORT = 3000;
+const PORT = 3001;
 
 app.use(express.static(path.join(__dirname,'../public')));
 
-/* ----- PRODUCTS (уже было) ----- */
 app.get('/api/products', async (req,res)=>{
   const q = (req.query.filter||'').trim().toLowerCase();
   let sql = `SELECT * FROM products`;
@@ -30,7 +29,6 @@ app.get('/api/products', async (req,res)=>{
   }
 });
 
-/* ----- SUPPLIERS (новое) ----- */
 app.get('/api/suppliers', async (req,res)=>{
   const q = (req.query.filter||'').trim().toLowerCase();
   let sql = `SELECT id, "companyName", "directorName", "directorPhone", "directorEmail" FROM suppliers`;
@@ -52,5 +50,5 @@ app.get('/api/suppliers', async (req,res)=>{
   }
 });
 
-app.listen(PORT,()=>console.log(`🚀 http://localhost:${PORT}`));
+app.listen(PORT,()=>console.log(`Server is running on http://localhost:${PORT}`));
 

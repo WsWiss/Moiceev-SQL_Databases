@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сотрудники</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+    background: #f0f4f8;
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; padding-top: 50px;
+  }
+  .table-container {
+    background: #f9fafb; padding: 30px 40px; border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 90%; max-width: 1000px;
+  }
+  h1 { text-align: center; margin-bottom: 25px; font-size: 2em; color: seagreen; }
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px 15px; text-align: left; }
+  th { background-color: seagreen; color: #fff; font-weight: 600; }
+  td { background-color: rgba(60,179,113,0.5); border-bottom: 1px solid seagreen; }
+  tr:hover td { background-color: mediumseagreen; transition: 0.3s; }
+  tr:last-child td { border-bottom: none; }
+  th:first-child { border-top-left-radius: 10px; }
+  th:last-child { border-top-right-radius: 10px; }
+  tr:last-child td:first-child { border-bottom-left-radius: 10px; }
+  tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+
+  #filter-container {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  #filter-input {
+    padding: 10px;
+    width: 300px;
+    border: 2px solid seagreen;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  #filter-btn {
+    padding: 10px 15px;
+    border: none;
+    background: seagreen;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  #filter-btn:hover {
+    background: mediumseagreen;
+  }
+</style>
+</head>
+<body>
+  <div class="table-container">
+    <h1>Сотрудники</h1>
+
+    <!-- Поле фильтра -->
+    <div id="filter-container">
+      <input type="text" id="filter-input" placeholder="Введите часть имени, должности, жилья или оплаты">
+      <button id="filter-btn">Найти</button>
+    </div>
+
+    <table id="employees">
+      <tr>
+        <th>Фамилия Имя</th>
+        <th>Должность</th>
+        <th>Жильё</th>
+        <th>Оплата</th>
+      </tr>
+      <!-- данные будут добавляться динамически -->
+    </table>
+  </div>
+
+  <script>
+    const input = document.getElementById('filter-input');
+    const button = document.getElementById('filter-btn');
+    const table = document.getElementById('employees');
+
+    // 🧠 функция загрузки данных с сервера
+    async function loadData(filter = '') {
+      const res = await fetch('/filter', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ filter })
+      });
+      const data = await res.json();
+
+      // очищаем старые строки, оставляем заголовки
+      const oldRows = table.querySelectorAll('tr:not(:first-child)');
+      oldRows.forEach(row => row.remove());
+
+      if (data.error) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="4" style="color:red;">${data.error}</td>`;
+        table.appendChild(tr);
+        return;
+      }
+
+      if (data.rows.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="4">Нет совпадений</td>`;
+        table.appendChild(tr);
+        return;
+      }
+
+      // добавляем строки таблицы
+      data.rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.name}</td>
+          <td>${r.position}</td>
+          <td>${r.housing}</td>
+          <td>${r.salary}</td>
+        `;
+        table.appendChild(tr);
+      });
+    }
+
+    // 🧩 обработчики
+    button.addEventListener('click', () => loadData(input.value));
+    input.addEventListener('input', () => loadData(input.value)); // фильтрация посимвольно
+    window.addEventListener('load', () => loadData()); // загрузить всех при старте
+  </script>
+</body>
+</html>

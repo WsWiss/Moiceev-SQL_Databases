@@ -1,0 +1,13 @@
+{
+  "name": "employees-table",
+  "version": "1.0.0",
+  "description": "Dynamic table filter with MongoDB",
+  "main": "server-mongo.js",
+  "scripts": {
+    "start": "node server-mongo.js",
+    "dev": "node server-mongo.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.0.0"
+  }
+}
