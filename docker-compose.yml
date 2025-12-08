@@ -160,3 +160,4 @@ networks:
     name: all_labs_network
     driver: bridge
 
+

@@ -70,8 +70,8 @@ initDatabase().then((driver) => {
     res.end("404 — Страница не найдена");
   });
 
-  server.listen(3000, () => {
-    console.log("Сервер запущен: http://localhost:3000/");
+  server.listen(3001, () => {
+    console.log("Сервер запущен: http://localhost:3001/");
   });
 
 }).catch(err => {

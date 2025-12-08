@@ -38,3 +38,4 @@ Write-Host "`n========================================" -ForegroundColor Cyan
 Write-Host "Все ресурсы удалены!" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 
+

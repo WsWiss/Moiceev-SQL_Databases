@@ -19,7 +19,25 @@
 
 ## Использование
 
-### Вариант 1: PowerShell скрипты (рекомендуется для Windows)
+### Вариант 1: Запуск всех сервисов и сайтов (рекомендуется)
+
+#### Запуск всех Kubernetes сервисов, Node.js серверов и открытие страниц в браузере:
+```powershell
+cd kubernetes
+.\start-all-sites.ps1
+```
+
+Этот скрипт:
+- Применяет все Kubernetes манифесты (запускает базы данных)
+- Запускает все Node.js серверы в фоновом режиме
+- Автоматически открывает все веб-страницы в браузере
+
+#### Остановка всех серверов:
+```powershell
+.\stop-all-sites.ps1
+```
+
+### Вариант 2: Только Kubernetes сервисы
 
 #### Запуск всех сервисов:
 ```powershell
@@ -87,7 +105,21 @@ kubectl logs <pod-name> -n labs
 kubectl logs -l app=<app-label> -n labs
 ```
 
-## Порты
+## Порты и URL
+
+### Node.js серверы:
+- **Lilia_Lagunova/Lab7**: http://localhost:3000
+- **Lilia_Lagunova/Lab8**: http://localhost:3001
+- **Nikita_Sharonov/Lab8**: http://localhost:3003
+- **Sofya_Kototova/Lab7**: http://localhost:3004
+- **Sofya_Kototova/Lab8**: http://localhost:3005
+- **SQL-IntelliJ_Lab8**: http://localhost:3006
+
+### Neo4j веб-интерфейсы:
+- **Lilia_Lagunova/Lab8**: http://localhost:7473
+- **Nikita_Sharonov/Lab8**: http://localhost:7471
+- **Sofya_Kototova/Lab8**: http://localhost:7472
+- **SQL-IntelliJ_Lab8**: http://localhost:7474
 
 Порты настроены через NodePort или LoadBalancer сервисы для доступа извне кластера.
 

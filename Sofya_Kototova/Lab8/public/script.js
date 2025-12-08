@@ -6,7 +6,7 @@ async function loadData(query = '') {
 
     data.forEach(p => {
         const row = `<tr>
-            <td>${p._id}</td>
+            <td>${p.id}</td>
             <td>${p.name}</td>
             <td>${p.price}</td>
             <td>${p.type}</td>

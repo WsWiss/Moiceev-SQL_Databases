@@ -78,3 +78,4 @@ spec:
     targetPort: 7000
     nodePort: 7000
 
+

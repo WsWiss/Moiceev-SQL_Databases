@@ -2,7 +2,7 @@ const http = require("http");
 const url = require("url");
 const neo4j = require("neo4j-driver");
 
-const PORT = process.env.PORT || 3006;
+const PORT = process.env.PORT || 3003;
 
 // Подключение к Neo4j
 const NEO4J_URI = process.env.NEO4J_URI || "neo4j://localhost:7684";

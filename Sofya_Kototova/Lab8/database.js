@@ -7,6 +7,16 @@ const driver = neo4j.driver('bolt://localhost:7685',
 const session = driver.session();
 
 async function initData() {
+  // Verify connection first
+  const testSession = driver.session();
+  try {
+    await testSession.run('RETURN 1');
+    await testSession.close();
+  } catch (err) {
+    await testSession.close();
+    throw err;
+  }
+
   const products = [
     { name: "Toshiba 55C450ME", price: 44999, type: "телевизор", stock: 100 },
             { name: "Honor MagicBook X16", price: 51999, type: "ноутбук", stock: 115 },

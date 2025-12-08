@@ -96,3 +96,4 @@ if ($validateFlag -eq "") {
     Write-Host "  kubectl get svc -n labs" -ForegroundColor Cyan
 }
 
+

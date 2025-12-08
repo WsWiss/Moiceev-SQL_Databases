@@ -110,3 +110,4 @@ spec:
     targetPort: 7474
     nodePort: 7471
 
+

@@ -3,7 +3,7 @@ const path = require('path');
 const { connect, getSession } = require('./db');
 
 const app = express();
-const PORT = 3004;
+const PORT = 3006;
 
 app.use(express.static(path.join(__dirname, '../public')));
 
